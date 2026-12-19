@@ -2,7 +2,7 @@
 
 How a reasoned answer to "can I…", "is it legal…", "which rule applies", "what is the deadline / sanction"
 is laid out. The substance rules are `<legal-workflow>/references/norms.md` (§2 path first, §3 three layers,
-§4 title or activity, §5 weight of a risk, §6 decide or ask, §13 no invented facts, §14 two kinds of check);
+§4 title or activity, §5 weight of a risk, §6 decide or ask, §13 no invented facts, §14 document, law and use);
 this file only arranges them. Shell: [`../templates/answer.md`](../templates/answer.md).
 
 ## Before writing
@@ -30,7 +30,7 @@ this file only arranges them. Shell: [`../templates/answer.md`](../templates/ans
 4. **How to do it lawfully** — the concrete path: conditions, wording, structure, documents, steps, simplest
    first. "No" only for a direct prohibition with the rule named, and then the nearest lawful alternative.
 5. **Risk** — per point: sanction, authority, likelihood (low / medium / high, no invented percentages), market
-   practice, verdict. Low risk: the engine picks the business option and writes "decided by the engine". Medium
+   practice, verdict. Low risk: within the lawful mandate the engine picks the option and writes "decided by the engine". Medium
    or high, money or the business model: one question to the user with options, recommended first.
 6. **Sources** — per act: title and number, version (label and date), cited provisions, URL, time opened, card
    result (`current` / `outdated` / `not_verified`), and whether quotes were machine-checked.

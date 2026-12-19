@@ -13,6 +13,9 @@ Construiește un tabel pentru fiecare scop real: `date | proveniență | temei v
 
 Nu transplanta datele de contact ori autoritatea franceză din exemplu. Separă informarea de consimțământ; nu prezenta citirea politicii ca acord pentru orice utilizare a datelor. Eventualele declarații individuale au formular propriu și sunt verificate în context.
 
+Pentru fiecare scop, indică durata cunoscută și evenimentul de la care curge. Folosește criterii verificabile
+doar dacă durata nu poate fi precizată. O informație încă neconfirmată rămâne deschisă.
+
 **Rezultat de lucru:** informarea completă, textele scurte specifice formularelor și o hartă proprie `locul colectării → text afișat → versiune → dovadă disponibilă`. Folosește „Operatorul” numai după identificarea entității. Confirmă că formularele reale cer aceleași date descrise în informare.
 
 **Limită:** această fișă nu este un model verificat de politică de cookies. Pentru cookies sunt necesare inventarul tehnic și surse specifice, conform modulului legal-privacy. Nu extinde automat informarea despre formular la toate tehnologiile unui site.

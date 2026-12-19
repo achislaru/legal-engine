@@ -5,7 +5,10 @@ Write this shell in the conversation language. Keep proposed contract wording in
 Document / version / SHA-256: […]  Scope: […]  Side we hold: […]
 Analysis date: […]  Law checked on: […]  Register task_id: […]
 Governing law: […]  Forum: […]  Data regime: […]
-Status: verified within the stated scope / partial analysis.
+Document: [version, defects, limits]
+Law: verified within the stated scope / partial analysis [findings and exceptions]
+Use: draft only / ready for the user's decision [purpose, blockers, proof needed, residual risk]
+N/A: [excluded item and reason]
 
 ## Main results
 

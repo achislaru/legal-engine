@@ -36,3 +36,23 @@ from `context/house-style.md` are proposals, used only where the checked law all
 
 A clause on personal data inside a commercial contract is drafted here; a privacy policy, cookie notice, processing
 agreement (DPA), transfer clauses or a record of processing is the `privacy` module's deliverable (see `SKILL.md`).
+
+## B2B services and substitutions
+
+Separate the agreed result, constraints and named resources from choices left to the provider. Compare
+the offer, specification, security terms, IP rights, subcontracting and data restrictions. Where free,
+let the provider select and replace methods and tools without fresh approval for routine choices. Preserve
+quality, interoperability, price and schedule. Require a change process for departures and the specific
+notice or permission required for protected data, licences, named personnel or agreed dependencies.
+
+Provider side: define prerequisites, evidence of handover, review window and specific objections against
+measurable criteria. Price and schedule additional scope before accepting it. Customer side: require access
+to test results, correction and retest of defects within scope without a new fee, latent defect rights,
+continuity and usable exports. Do not shift rework into extras or let silence erase remedies. For both,
+state who accepts by which channel, dispute steps, payment of undisputed amounts and who can approve changes.
+
+Illustration where the specification permits it:
+„Prestatorul alege și poate înlocui metodele și instrumentele de lucru în limitele specificației, cu
+respectarea cerințelor de securitate, a prețului și a termenelor convenite. Prestatorul remediază
+neconformitățile față de specificație fără cost suplimentar. Părțile convin în scris asupra prețului și
+calendarului lucrărilor suplimentare înainte de începerea acestora.”

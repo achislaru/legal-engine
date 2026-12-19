@@ -23,9 +23,9 @@ terms. One document can cover several products: the common core once, then one b
 |---|---|---|
 | Goods (a shop, own delivery or carrier) | delivery term and areas, late delivery, passing of risk, return cost on withdrawal, condition of returned goods, the goods exceptions that really apply | C5, C6, C15 |
 | Goods with digital elements (a device with an app or updates) | which digital part is included, update period, compatibility | C8, C15 |
-| Service (repairs, consulting, cleaning, a salon booking) | when it starts, the express request to start in the withdrawal period and the proportionate payment, cancellation and no-show rules that pass the unfair-terms test | C5, C11 |
-| Digital content (a download, software, a recording, e-book: supplied as data, not on a medium) | start of supply; withdrawal is lost only once supply starts with the prior express consent, the acknowledgement and the confirmation (C4, C6; Dir. 2011/83 art. 16(m)); technical requirements, updates, changes to the content | C2, C6, C8, C16 |
-| Digital or online service (an app or platform used over time, SaaS, an online account) | a service, not digital content: an early start at the express request → a proportionate payment on withdrawal (C5; art. 14(3)); the right is lost only when the service is fully performed with that consent and acknowledgement (art. 16(a)); technical requirements, updates | C2, C5, C8, C16 |
+| Service (repairs, consulting, cleaning, a salon booking) | when it starts, the express request to start in the withdrawal period and any payment after the no-cost test, cancellation and no-show rules that pass the unfair-terms test | C5, C11 |
+| Digital content (a download, software, a recording, e-book: supplied as data, not on a medium) | start of supply; for paid supply check actual start with the prior express consent, the acknowledgement and the confirmation (C4, C6; Dir. 2011/83 art. 16(m)); technical requirements, updates, changes to the content | C2, C6, C8, C16 |
+| Digital or online service (an app or platform used over time, SaaS, an online account) | a service, not digital content: test the request, no-cost grounds and any payment (C5, OUG 34/2014 art. 14(5)–(6)); the right is lost only when the service is fully performed with required prior consent and acknowledgement for paid services (C6); technical requirements, updates | C2, C5, C8, C16 |
 | Subscription | duration, renewal, trial and the price after it, how to end it, price and content changes | C16 |
 | Course, event or booking on a date | schedule, the leisure-on-a-date question, the provider's cancellation, recordings and access after the date; model card M03 | C6, C11 |
 | Bundle (goods + service + access) | which rule applies to which part; the bundle is not called "digital content" only because it uses a platform | C5, C6 |
@@ -36,9 +36,8 @@ terms. One document can cover several products: the common core once, then one b
 These change duties without breaching them; each is weighed with its cost and risk before it is suggested:
 
 - classify first (goods, service, digital content, digital service: the national provisions read on the task date);
-  then: digital content supplied at once with the consent and acknowledgement (C6), or a service started at once
-  at the express request with a proportionate payment on withdrawal (C5), instead of waiting out the period;
+  then: immediate supply only after the separate [performance checks](performance.md) for each part, instead of waiting out the period;
 - one clear return policy for all buyers, set at the legal minimum unless a longer one sells better;
 - a marketplace that provides the withdrawal function and the complaint flow (C7, C17);
 - selling the professional version only to firms (`legal-contracts`) when the buyers really are firms;
-- a short durable-medium confirmation instead of long declarations on the site.
+- concise confirmation on a durable medium in addition to mandatory pre-order disclosures.

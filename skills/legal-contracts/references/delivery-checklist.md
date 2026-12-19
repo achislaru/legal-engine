@@ -25,3 +25,5 @@
 - [ ] Available visual checks done; the limits of Word, OCR and fields are named exactly.
 - [ ] The report and the grounds are separate from the legal text; links to the final files in `output/` work.
 - [ ] The matter journal has the closing event (`waiting` / `done` / `dropped`) through `legal_profile.py`.
+- [ ] Report document, law and use separately under `<legal-workflow>/references/norms.md` §14.
+      Explain N/A. A material gap keeps the result draft only. Include the effect of deletions (§10).

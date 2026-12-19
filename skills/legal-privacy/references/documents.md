@@ -7,7 +7,7 @@ This file says what each privacy document must hold. The drafting itself follows
 
 | Document | Model card | Required content (check the article on the task date) |
 |---|---|---|
-| Privacy notice (website, form, app) | M08 `08-informare.ro.md` | art. 13 (data from the person) or 14 (from elsewhere): controller and contact, DPO contact if there is one, purposes and lawful basis of each, legitimate interest when relied on, recipients or their categories, transfer abroad and the safeguard with how to get a copy, retention period or its criteria, rights, withdrawal of consent, complaint to the authority, whether data is required by law or contract and what happens without it (art. 13), automated decisions; for art. 14 also the categories of data and their source, including whether it came from public sources |
+| Privacy notice (website, form, app) | M08 `08-informare.ro.md` | art. 13 (data from the person) or 14 (from elsewhere): controller and contact, DPO contact if there is one, purposes and lawful basis of each, legitimate interest when relied on, recipients or their categories, transfer abroad and the safeguard with how to get a copy, retention period and start event, criteria only if impossible to specify the period, rights, withdrawal of consent, complaint to the authority, whether data is required by law or contract and what happens without it (art. 13), automated decisions; for art. 14 also the categories of data and their source, including whether it came from public sources |
 | Cookie notice and banner text | none in the library: own structure, labelled so | which cookies, purpose, duration, who sets them; consent before non-essential ones; refuse as easy as accept; how to change the choice |
 | Consent wording (newsletter, marketing, special data) | part of M08 | one purpose per consent, plain words, not pre-ticked, separate from terms, how to withdraw |
 | DPA (the firm as controller or processor) | M06 `06-dpa.ro.md` | art. 28(3) content; sub-processors and how changes are announced; breach help; deletion or return |
@@ -18,9 +18,9 @@ This file says what each privacy document must hold. The drafting itself follows
 
 ## How to write them
 
-- **Minimum the law asks of this text.** Countries, recipient names and detailed retention schedules live in the
-  record of processing; the notice gives categories and criteria and offers details on request, unless the law
-  or the user's choice says otherwise. Each extra line is labelled `recomandare` in the report.
+- **Minimum the law asks of this text.** Give the period per purpose and the event starting it.
+  If impossible, document why and give usable criteria. Missing input is an open question.
+  Include applicable recipients or categories and transfer details in the notice itself. Each extra line is labelled `recomandare` in the report.
 - **No ballast.** No list of laws, no authority's address where the text does not need it, no obligations beyond
   the law (own deadlines, extra registers, pre-notifications), no empty promises ("we never share data").
 - **Truthful.** Every recipient, country and retention period comes from the facts of the matter; unknown →
@@ -31,3 +31,14 @@ This file says what each privacy document must hold. The drafting itself follows
   step `documents` copies them into `<profile>/contracts/`, and the next matter starts from that copy.
 - The engine never publishes the notice or changes the website: it delivers the text and, when useful, a short
   brief for the web developer.
+
+## Notice at the point of collection
+
+For GDPR art. 13 show the information at collection. For indirect collection check art. 14 including source,
+categories and exclusions. Test the reasonable period (at most one month), first communication and first
+disclosure deadlines, taking the earliest applicable limit. Check further purposes before reuse. For each
+conditional item record the trigger or reason for exclusion, including representative, DPO, legitimate
+interests, consent withdrawal, transfers and safeguards, mandatory fields and consequences, automated
+decisions including relevant logic, significance and effects. Recheck each national regime independently.
+Capture the actual short and full versions shown, link target, language, channel, time and evidence of
+display. A current screenshot cannot prove a past display. Do not collect extra identifiers just for proof.

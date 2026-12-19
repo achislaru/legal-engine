@@ -8,6 +8,8 @@ Matter: [matter id] · Represented party: [the user's firm]
 [Verdict: se poate / se poate cu condiție / risc / interzis] — [main condition]. [If material points are not
 verified: which, in one line.]
 
+Document / law / use: [separate decisions under norms §14, including reasons for N/A].
+
 ## Facts used
 
 - Confirmed: [...]

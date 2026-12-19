@@ -46,7 +46,7 @@ python3 <skill-dir>/scripts/legal_profile.py matter list [--open]
    factual reply in the conversation needs none. Resuming → `matter show <id>`, then `matter log <id> --event resumed`.
 8. **Hand over.** Read `references/norms.md`, then the module's `SKILL.md`, and give it what
    `references/matters.md` § "Handoff to a module" lists. The module reads only the profile files it needs.
-9. **Close.** Waiting for the user → event `waiting` with what is asked; delivered → `done` with what was
+9. **Close.** Apply §14 of `references/norms.md` to the result, including short answers. Waiting for the user → event `waiting` with what is asked; delivered → `done` with what was
    delivered; abandoned → `dropped`. Give working links to the files in `output/`.
 
 ## Router
@@ -55,7 +55,7 @@ python3 <skill-dir>/scripts/legal_profile.py matter list [--open]
 |---|---|---|
 | "set up the lawyer", "настрой юриста", "configurează juristul", change the setup | — | `legal-workflow-setup` |
 | draft, audit, fix, adapt a contract or any commercial document; review a counterparty's draft before signing | `contracts` | `legal-contracts` |
-| "can I…", "is it legal…", which rule applies, deadlines, a sanction, an authority | `research` | `legal-research` |
+| "can I…", "is it legal…", which rule applies, deadlines, a sanction, an authority demand for records | `research` | `legal-research` |
 | which laws concern my business, download laws, what changed in the law, re-check my contracts after a change | `watch` | `legal-watch` |
 | privacy policy, cookies, processing agreement, record of processing, data request, data breach, transfer abroad | `privacy` | `legal-privacy` |
 | terms of sale to consumers (shop, services, app or subscription, digital content, courses), offer, delivery, withdrawal and refund, consumer complaint | `consumer` | `legal-consumer` |

@@ -43,7 +43,7 @@ Romanian style check and the tracked changes are made with the contract tools.
    simplest lawful fix.
 4. **Configuration** — when the user asks how to sell something, not only to check it, compare the options that
    change the duties (`<legal-workflow>/references/norms.md` §15): which firm sells to which buyers, goods or a
-   licence, a one-off sale or a subscription, access at once with the consent and acknowledgement or after the
+   licence, a one-off sale or a subscription, early access under [performance.md](references/performance.md) or after the
    withdrawal period, the own site or a marketplace. Recommend the cheapest lawful one at an acceptable risk.
 5. **Law check** — every material conclusion rests on the official text read on the task date:
    `<legal-workflow>/references/law-check.md`, the source register and `check_register.py`, and the current-version
