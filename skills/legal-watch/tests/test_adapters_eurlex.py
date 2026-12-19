@@ -417,6 +417,14 @@ class Cellar(unittest.TestCase):
         self.assertEqual(res.status, PARSE_FAILED)
         self.assertIn("does not identify", res.error)
 
+    def test_200_with_same_number_but_wrong_edition_or_language(self):
+        for heading in ("02016R0679 — RO — 01.01.2017", "02016R0679 — EN — 04.05.2016", "base"):
+            with self.subTest(heading=heading):
+                body = heading + " 2016/679 " + "sample " * 400
+                res = cellar.check_act(act_gdpr(), T_CELLAR, get=self._with_text("32016R0679", (200, "u", body)))
+                self.assertEqual(res.status, PARSE_FAILED)
+                self.assertIn("edition", res.error)
+
     def test_redactions_from_metadata_shapes(self):
         meta = {"in_force": False, "end": None, "entry": ["2020-01-01"], "consolidations": {},
                 "repealed_by": [], "amended_by": ["32022R0001"], "corrections": ["32020R0001R(01)"], "proposals": []}

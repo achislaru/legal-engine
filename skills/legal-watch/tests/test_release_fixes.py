@@ -72,7 +72,7 @@ class CellarAmendments(unittest.TestCase):
     """Codex review: Cellar confirmed "unchanged" despite "not in force" or an amendment not yet consolidated."""
 
     TODAY = dt.date(2026, 11, 5)
-    TEXT = "<html><title>R</title><body>" + "Regulation (EU) 2016/679 text. " * 200 + "</body></html>"
+    TEXT = "<html><title>02016R0679 — RO — 04.05.2016</title><body>" + "Exemplu 2016/679. " * 200 + "</body></html>"
 
     def meta(self, **kw):
         m = {"in_force": True, "end": None, "entry": ["2016-05-24"], "date_document": "2016-04-27",

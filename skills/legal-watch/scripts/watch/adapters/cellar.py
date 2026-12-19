@@ -35,7 +35,7 @@ from typing import Callable
 
 from ..contract import (FETCH_FAILED, PARSE_FAILED, UNCHANGED, AdapterResult, Evidence, Redaction, classify, parse_date,
                         text_sha256)
-from ..fetchers import USER_AGENT, now_iso
+from ..fetchers import USER_AGENT, detect_challenge, now_iso
 from . import eurlex
 
 ADAPTER = "eurlex"
@@ -251,8 +251,16 @@ def check_act(act: dict, today: _dt.date, *, get: HttpGet | None = None,
         return fail(FETCH_FAILED, f"Cellar text not delivered (HTTP {status}) for {used}")
     if len(text) < MIN_TEXT_CHARS:
         return fail(PARSE_FAILED, f"Cellar text too short ({len(text)} chars)")
+    if detect_challenge(status, _title, body, text):
+        return fail(FETCH_FAILED, "Cellar returned an access challenge")
     if not identifies(celex, text):
         return fail(PARSE_FAILED, f"Cellar text does not identify {celex}")
+    if cur_celex.startswith("0"):
+        # Consolidations share the act number. Match the edition in the delivered heading too.
+        code, _, stamp = cur_celex.partition("-")
+        expected = f"{stamp[6:8]}.{stamp[4:6]}.{stamp[:4]}"
+        if not re.search(rf"\b{re.escape(code)}\s+[—–-]\s+RO\s+[—–-]\s+{re.escape(expected)}\b", text[:1000]):
+            return fail(PARSE_FAILED, f"Cellar heading does not confirm Romanian edition {cur_celex}")
     if not p["repealed"] and not p["redactions"]:
         return fail(PARSE_FAILED, "Cellar: no consolidation or entry-into-force date")
     if not p["repealed"] and meta.get("in_force") is False:
