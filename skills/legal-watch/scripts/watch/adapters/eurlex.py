@@ -187,7 +187,9 @@ def check_act(act: dict, fetcher: Fetcher, today: _dt.date, *, cellar_get=None,
               cellar_fallback: bool = True) -> AdapterResult:
     """EUR-Lex; on a WAF block or a failure, Cellar. `cellar_get` replaces Cellar's HTTP getter (tests)."""
     res = check_page(act, fetcher, today)
-    if not cellar_fallback or res.status not in (BLOCKED_403, FETCH_FAILED) or celex_of(act) is None:
+    # Empty HTTP 200 responses also need another source. Keep substantive parser conflicts visible.
+    incomplete = res.status == PARSE_FAILED and (res.error or "").startswith("page text too short")
+    if not cellar_fallback or (not incomplete and res.status not in (BLOCKED_403, FETCH_FAILED)) or not celex_of(act):
         return res
     from . import cellar   # imported here: cellar imports this module
     cres = cellar.check_act(act, today, get=cellar_get, primary_error=res.error)
@@ -221,7 +223,7 @@ def check_page(act: dict, fetcher: Fetcher, today: _dt.date) -> AdapterResult:
     if r.status == 202 and len(r.text or "") < MIN_TEXT_CHARS:
         return fail(BLOCKED_403, f"AWS WAF challenge: HTTP 202 with {len(r.text or '')}-char body; "
                                  "not bypassed (by design)")
-    if r.status is None or r.status >= 400:
+    if r.status != 200:
         return fail(FETCH_FAILED, f"HTTP {r.status}")
     if r.markdown and not r.html:
         # The parser reads EUR-Lex markup (forceIndicator, data-celex), which markdown drops. Reported as a
@@ -243,7 +245,5 @@ def check_page(act: dict, fetcher: Fetcher, today: _dt.date) -> AdapterResult:
     status, cur, nxt, err, notes = classify(act=act, parsed=p["redactions"], today=today,
                                             repealed=p["repealed"], repealed_label=p["repealed_label"])
     notes = p["notes"] + list(r.notes) + notes
-    if r.status == 202:
-        notes.append("main document answered HTTP 202 (AWS WAF) but full page body was delivered")
     return AdapterResult(act_id=act_id, adapter=ADAPTER, status=status, current=cur, next=nxt,
                          evidence=ev, error=err, notes=notes).validate()

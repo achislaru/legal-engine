@@ -26,7 +26,7 @@ never reads, asks for, prints or stores a key.
 | What | Where | Notes |
 | --- | --- | --- |
 | Consolidated texts | [legislatie.just.ro](https://legislatie.just.ro/) — `Public/DetaliiDocument/<id>` | "Istoric consolidări" and "Acte modificatoare". Was unreachable for weeks in autumn 2026; try again, then other routes |
-| Archived copies of the portal | [Wayback Machine](https://web.archive.org/) — `web/<timestamp>id_/https://legislatie.just.ro/Public/DetaliiDocument/<id>`; lookup `https://archive.org/wayback/available?url=…` | Confirms the text on the copy date only; older than 14 days cannot prove the current version |
+| Archived copies of the portal | [Wayback Machine](https://web.archive.org/) — `web/<timestamp>id_/https://legislatie.just.ro/Public/DetaliiDocument/<id>`; lookup `https://archive.org/wayback/available?url=…` | Confirms the text on the copy date only; never proves currency, even if recent |
 | Acts as published (official web service) | `http://legislatie.just.ro/apiws/FreeWebService.svc` (SOAP: `GetToken` → `Search` by year, number, text or title; 10 results a page; plain http) | Original form without consolidation. Good for finding amending acts: the text must say "… se modifică …"; a mere mention is not an amendment |
 | Official journal | [monitoruloficial.ro](https://monitoruloficial.ro/) | Free access only to the last days of Part I; older issues through the portal |
 | Legislative procedure | [senat.ro](https://www.senat.ro/), [cdep.ro](https://www.cdep.ro/) | Bills, approval laws of emergency ordinances (OUG), promulgation |
@@ -43,6 +43,13 @@ never reads, asks for, prints or stores a key.
 | Texts from Cellar | the `xhtml`/`html` manifestation of the language you need → `…/DOC_1` | Official Journal texts, consolidations and CJEU judgments |
 | Court of Justice | [curia.europa.eu](https://curia.europa.eu/) | Judgments and ECLI; search by the cited article; quote the operative part verbatim |
 | EDPB | [edpb.europa.eu](https://www.edpb.europa.eu/) | Guidelines: not law |
+
+If EUR-Lex fails, match the base CELEX in Cellar metadata to the version applicable on the event date.
+Request `https://publications.europa.eu/resource/celex/<CELEX>` with `Accept: application/xhtml+xml` and
+`Accept-Language: ron` for Romanian. Check heading, provision, amendments and language-specific corrections
+against the Official Journal. Metadata alone cannot prove wording. A base text alone cannot confirm a later
+version. If the needed consolidation fails, reconstruct from official publications or leave the point open.
+For directives verify the applicable national implementation separately.
 
 Amendments of an EU act (replace the CELEX number):
 

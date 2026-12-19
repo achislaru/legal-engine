@@ -139,6 +139,7 @@ def validate(card: dict, now: datetime, root: Path | None = None) -> dict:
         archived = ev.get("archived_on")
         if archived:
             age = (checked.date() - date.fromisoformat(archived)).days
+            require(age >= 0, label + "archive dated after the check")
             if point in LIVE_ONLY:
                 gaps.append(label + "archived copy: shows the text on its date, not whether a newer version exists")
                 return False

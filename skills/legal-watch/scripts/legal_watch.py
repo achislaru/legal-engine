@@ -309,8 +309,8 @@ def cmd_fetch(a) -> int:
     except Exception:  # noqa: BLE001 — why: an exception may quote CLI data; main() would print it with exit 3
         _print({"url": a.url, "via": "firecrawl", "status": None, "error": FC_UNREADABLE, "saved": None})
         return 2
-    # only a 2xx page is today's text (the fetcher already marks other statuses as errors; checked twice on purpose)
-    ok = not res.error and not res.blocked and res.status is not None and 200 <= res.status < 300
+    # only a 200 page is today's text (the fetcher already marks other statuses as errors; checked twice on purpose)
+    ok = not res.error and not res.blocked and res.status == 200
     if not ok:
         _print({"url": a.url, "via": "firecrawl", "status": res.status,
                 "error": res.error or res.blocked_reason or f"HTTP {res.status}", "saved": None})

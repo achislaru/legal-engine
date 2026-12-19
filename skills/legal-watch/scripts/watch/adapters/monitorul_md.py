@@ -125,7 +125,7 @@ def scan(acts: list[dict], fetcher: Fetcher, since: int | None, today: _dt.date,
         return result(FETCH_FAILED, since, None, [], [], home.error)
     if home.blocked:
         return result(BLOCKED_403, since, None, [], [], f"{home.blocked_reason}; not bypassed")
-    if home.status is None or home.status >= 400:
+    if home.status != 200:
         return result(FETCH_FAILED, since, None, [], [], f"HTTP {home.status}")
     recent = parse_home(home.html)
     if not recent:
@@ -152,7 +152,7 @@ def scan(acts: list[dict], fetcher: Fetcher, since: int | None, today: _dt.date,
             fail = (FETCH_FAILED, f"edition {eid}: {r.error}")
         elif r.blocked:
             fail = (BLOCKED_403, f"edition {eid}: {r.blocked_reason}; not bypassed")
-        elif r.status is None or r.status >= 400:
+        elif r.status != 200:
             fail = (FETCH_FAILED, f"edition {eid}: HTTP {r.status}")
         parsed = None if fail else parse_edition(r.html, r.text)
         if not fail and parsed is None:

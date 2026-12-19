@@ -301,7 +301,7 @@ def result_from_fetch(act: dict, r: FetchResult, today: _dt.date, *, adapter: st
     if r.blocked:
         return fail(BLOCKED_403, f"{r.blocked_reason}; page title {shown_title(r)}; "
                                  "anti-bot check not bypassed (by design)")
-    if r.status is None or r.status >= 400:
+    if r.status != 200:
         return fail(FETCH_FAILED, f"HTTP {r.status}")
     if r.subresource_403 and len(text) < MIN_TEXT_CHARS:
         return fail(BLOCKED_403, f"body not delivered: 403 on {len(r.subresource_403)} subresource(s)")

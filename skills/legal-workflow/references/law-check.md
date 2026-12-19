@@ -66,6 +66,13 @@ an interpretation; even a green result needs the agent's own reading.
 
 ## When a source is unavailable
 
+First check actual session capabilities and the scope of consent. Skip unavailable tools.
+A connected account or monitoring consent alone never authorises paid conversation reads.
+Use the country routes in `<legal-workflow>/../legal-research/references/access.md` even for a short answer.
+Record the URL, time, result and unresolved point per attempt. Inspect the body of a 200 for the correct act,
+language, date, complete article and exceptions. A loading screen, pending 202, refusal, timeout or missing
+answer proves nothing. Stop at access controls. A saved page or monitor status alone cannot clear a finding.
+
 **Reading order** (the one rule; the other skills link here). Read an official page in this order:
 
 1. **Firecrawl, only if the user allowed it for conversations:** the `reading` row of
@@ -77,7 +84,7 @@ an interpretation; even a green result needs the agent's own reading.
    legis.md and monitorul.gov.md also the CLI through the engine's reader,
    `<engine>/.venv/bin/python <legal-workflow>/../legal-watch/scripts/legal_watch.py fetch --url <url> --out
    <matter>/work/sources/<act>-<date>.md` (`.html` for monitorul.gov.md). Never run `firecrawl` itself: the
-   reader keeps the CLI's own output out of the chat and saves only an accepted page (status 2xx). Exit 0 prints
+   reader keeps the CLI's own output out of the chat and saves only an accepted page (HTTP 200, still subject to inspection). Exit 0 prints
    `{url, via, status, format, saved, sha256}`: `saved` is the version card's `text_file` and `sha256` its
    `text_sha256`. Exit 2 with a JSON `error` (fixed text, for example `firecrawl: HTTP 302 (reported by Firecrawl,
    not a page)`) means "not verified", nothing saved. Exit 2 with `legal_watch: Firecrawl is not allowed for

@@ -105,7 +105,7 @@ class Page(unittest.TestCase):
 
     def test_repealed_act(self):
         res = run(act("eu.dir.1997-7", "31997L0007", "consolidare 13.06.2014", "2014-06-13"),
-                  read("eurlex/31997L0007-all-2026-09-27.html"), status=202)
+                  read("eurlex/31997L0007-all-2026-09-27.html"), status=200)
         self.assertEqual(res.status, REPEALED)
         self.assertIn("32011L0083", res.current.label)
         self.assertIn("13.06.2014", res.current.label)
@@ -115,10 +115,10 @@ class Page(unittest.TestCase):
         self.assertEqual(res.status, NEW_IN_FORCE)
         self.assertTrue(any("baseline absent" in n for n in res.notes))
 
-    def test_202_with_full_body_is_read_and_noted(self):
+    def test_pending_response_cannot_confirm_a_version(self):
         res = run(act("eu.dir.2011-83", "32011L0083", "consolidare 27.09.2026", "2026-09-27"), read(DIR_2011_83), status=202)
-        self.assertEqual(res.status, UNCHANGED)
-        self.assertTrue(any("HTTP 202" in n for n in res.notes))
+        self.assertEqual(res.status, FETCH_FAILED)
+        self.assertIn("HTTP 202", res.error)
 
     def test_waf_202_empty_body_is_blocked_and_cellar_failure_noted(self):
         a = act("eu.dir.2011-83", "32011L0083", "consolidare 28.05.2022", "2022-05-28")
@@ -273,6 +273,8 @@ def cellar_get(celex, mutate=None):
 
     def get(url, headers, timeout=90):
         calls.append((url, headers))
+        # Replay the archived response under the current HTTPS endpoint.
+        url = url.replace("https://publications.europa.eu/resource/", "http://publications.europa.eu/resource/")
         if url not in data:
             raise RuntimeError("no fixture for url")
         st, fin, body = data[url]
@@ -300,6 +302,24 @@ def sparql_fwd_mutate(fn):
 
 
 class Cellar(unittest.TestCase):
+    def test_empty_success_uses_official_fallback(self):
+        get = cellar_get("32016R0679")
+        res = run(act_gdpr(), "", today=T_CELLAR, cellar_get=get)
+        self.assertEqual(res.status, UNCHANGED)
+        self.assertTrue(res.evidence.parser.startswith(cellar.PARSER_ID))
+
+    def test_missing_consolidation_cannot_use_base_text(self):
+        get = cellar_get("32016R0679")
+
+        def missing(url, headers):
+            if "/resource/celex/0" in url:
+                return 403, url, ""
+            return get(url, headers)
+
+        res = cellar.check_act(act_gdpr(), T_CELLAR, get=missing)
+        self.assertEqual(res.status, FETCH_FAILED)
+        self.assertFalse(any("/resource/celex/3" in u for u, _ in get.calls))
+
     def test_waf_falls_back_to_cellar(self):
         for a, celex in [(act_914(), "32021D0914"), (act_gdpr(), "32016R0679")]:
             with self.subTest(celex=celex):
@@ -310,7 +330,7 @@ class Cellar(unittest.TestCase):
                 self.assertTrue(res.evidence.parser.startswith(cellar.PARSER_ID))
                 self.assertTrue(res.evidence.parser_calibrated)
                 self.assertEqual(res.evidence.via, "fixture")
-                self.assertTrue(res.evidence.url.startswith("http://publications.europa.eu/resource/celex/"))
+                self.assertTrue(res.evidence.url.startswith("https://publications.europa.eu/resource/celex/"))
                 self.assertTrue(any("AWS WAF challenge" in n for n in res.notes))
                 text_calls = [h for u, h in get.calls if "/resource/celex/" in u]
                 self.assertEqual(text_calls[0]["Accept"], "application/xhtml+xml")

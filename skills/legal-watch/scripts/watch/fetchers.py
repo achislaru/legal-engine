@@ -449,9 +449,12 @@ class FirecrawlFetcher(_Paced):
         else:
             res = page_result(url, "", status=status, via="firecrawl", final_url=final_url, fetched_at=fetched_at,
                               markdown=content, title=title)
-        # Firecrawl exits 0 for a target 403/404 that still returned a page: the real status decides. Only 2xx is a
+        # An asynchronous loading screen can arrive as a successful response.
+        if status == 200 and "conținutul se încarcă" in res.text.casefold() and len(res.text) < 300:
+            res.error = FC_NO_CONTENT
+        # Firecrawl exits 0 for a target 403/404 that still returned a page: the real status decides. Only 200 is a
         # fresh page: a 1xx, a redirect it did not follow or a 304 "not modified" says nothing about today's text.
-        if not res.blocked and not 200 <= status < 300:
+        if not res.blocked and status != 200:
             res.error = (f"HTTP {status} (reported by Firecrawl)" if status >= 400
                          else f"firecrawl: HTTP {status} (reported by Firecrawl, not a page)")
         return res
@@ -590,7 +593,7 @@ class ChainFetcher:
                 skipped = skipped or f
                 continue
             res = f.get(url)
-            ok = not res.error and not res.blocked and res.status is not None and res.status < 400
+            ok = not res.error and not res.blocked and res.status == 200
             self.attempts.append({"host": host, "via": res.via or name, "ok": ok, "http_status": res.status,
                                   "error": None if ok else (res.error or res.blocked_reason or f"HTTP {res.status}")})
             if ok:

@@ -148,6 +148,11 @@ class Points(unittest.TestCase):
 
 
 class Archive(unittest.TestCase):
+    def test_archive_from_the_future(self):
+        card = good_card()
+        card["points"]["case_law"]["evidence"] = [evidence(archived_on=day(1))]
+        self.assertTrue(any("archive dated after" in e for e in check(card)["errors"]))
+
     def test_fresh_archive_copy_confirms_wording(self):
         card = good_card()
         card["points"]["case_law"]["evidence"] = [evidence(archived_on=day(-3))]

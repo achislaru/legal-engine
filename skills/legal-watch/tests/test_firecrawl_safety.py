@@ -1,7 +1,7 @@
 """Firecrawl safety after the second review (no real CLI, no network).
 
 - the CLI's metadata (final URL, title) is checked inside the fixed-error boundary: a malformed URL never leaks;
-- only a 2xx answer is a page: 1xx, unfollowed redirects and 304 are "not verified", the baseline stays;
+- only a 200 answer is a page: 1xx, unfollowed redirects and 304 are "not verified", the baseline stays;
 - the consent of the setup step `reading` is checked by the scripts (`fetch`, adding the engine, a run);
 - `engines add|remove` change one engine and keep the rest;
 - the digest gives the run's Firecrawl calls as an estimate, never as the bill.
@@ -148,11 +148,15 @@ class MalformedMetadata(Tmp):
 
 
 class OnlyTwoHundredsArePages(Tmp):
+    def test_loading_screen_is_not_an_act(self):
+        f, _ = fetcher(proc(payload("markdown", "Conținutul se încarcă...", statusCode=200)))
+        self.assertEqual(f.get(LEGIS).error, F.FC_NO_CONTENT)
+
     def test_status_classes(self):
         for status, err in ((100, "firecrawl: HTTP 100 (reported by Firecrawl, not a page)"),
                             (302, "firecrawl: HTTP 302 (reported by Firecrawl, not a page)"),
                             (304, "firecrawl: HTTP 304 (reported by Firecrawl, not a page)"),
-                            (200, None), (203, None), (299, None),
+                            (200, None), (202, "firecrawl: HTTP 202 (reported by Firecrawl, not a page)"),
                             (404, "HTTP 404 (reported by Firecrawl)"), (500, "HTTP 500 (reported by Firecrawl)")):
             with self.subTest(status=status):
                 f, _ = fetcher(proc(payload("rawHtml", HTML, statusCode=status)))
@@ -165,7 +169,7 @@ class OnlyTwoHundredsArePages(Tmp):
         first = runner.run(self.profile, [act], ok, T_MD, scan_gazette=False, engines=["firecrawl"])
         self.assertTrue(first["acts"][0]["checked"])
         before = lib.load_state(self.profile)["acts"][act["id"]]
-        for n, status in enumerate((100, 302, 304), 1):
+        for n, status in enumerate((100, 202, 206, 302, 304), 1):
             with self.subTest(status=status):
                 fc, _ = fetcher(proc(payload("markdown", DOC_MD, statusCode=status)))
                 nxt = Engine(F.FetchResult(url=PAGE, status=None, via="host", error="engine 'host' only"))

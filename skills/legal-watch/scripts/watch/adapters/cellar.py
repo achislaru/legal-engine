@@ -10,7 +10,7 @@ Two kinds of GET request, no keys:
    - inverse links: consolidations (`act_consolidated_based_on_resource_legal`, CELEX `0<year><type><number>-YYYYMMDD`),
      repealing acts (`resource_legal_repeals_resource_legal`, `…implicitly_repeals…`), amending acts
      (`resource_legal_amends_resource_legal`), corrigenda (`…corrects…`) and proposals (`…proposes_to_amend…`);
-2. text: `http://publications.europa.eu/resource/celex/<CELEX>` with `Accept: application/xhtml+xml`,
+2. text: `https://publications.europa.eu/resource/celex/<CELEX>` with `Accept: application/xhtml+xml`,
    `Accept-Language: ron`. For a consolidated act, the CELEX of the consolidation in force
    (`02016R0679-20160504`), else the base CELEX. The text gives the snapshot hash and the act identification.
 
@@ -41,7 +41,7 @@ from . import eurlex
 ADAPTER = "eurlex"
 PARSER_ID = "eurlex/cellar-v1"
 PARSER_CALIBRATED = True
-RESOURCE_URL = "http://publications.europa.eu/resource/celex/{celex}"
+RESOURCE_URL = "https://publications.europa.eu/resource/celex/{celex}"
 SPARQL_URL = "https://publications.europa.eu/webapi/rdf/sparql"
 TEXT_HEADERS = {"Accept": "application/xhtml+xml", "Accept-Language": "ron", "User-Agent": USER_AGENT}
 SPARQL_HEADERS = {"Accept": "application/sparql-results+json", "User-Agent": USER_AGENT}
@@ -231,19 +231,13 @@ def check_act(act: dict, today: _dt.date, *, get: HttpGet | None = None,
     in_force = sorted((r for r in p["redactions"] if r.in_force_from
                        and _dt.date.fromisoformat(r.in_force_from) <= today), key=lambda r: r.in_force_from)
     cur_celex = in_force[-1].doc_id if in_force and in_force[-1].doc_id else celex
-    tried, status, final_url, body, used = [], None, None, "", None
-    for c in dict.fromkeys([cur_celex, celex]):
-        url = used = RESOURCE_URL.format(celex=c)
-        tried.append(url)
-        try:
-            status, final_url, body = get(url, TEXT_HEADERS)
-        except Exception as e:  # noqa: BLE001
-            status, final_url, body = None, url, ""
-            pre.append(f"Cellar text {c}: {type(e).__name__}: {str(e)[:160]}")
-            continue
-        if status == 200 and len(body) >= MIN_TEXT_CHARS:
-            break
-        pre.append(f"Cellar text {c}: HTTP {status}, {len(body)} bytes")
+    # A base act cannot stand in for a missing consolidation in the evidence record.
+    used = RESOURCE_URL.format(celex=cur_celex)
+    try:
+        status, final_url, body = get(used, TEXT_HEADERS)
+    except Exception as exc:  # a transport failure leaves the version unconfirmed
+        status, final_url, body = None, used, ""
+        pre.append(f"Cellar text {cur_celex}: {type(exc).__name__}")
     _title, text = page_text(body)
     ev = Evidence(url=used, fetched_at=fetched_at, http_status=status, sha256=text_sha256(text) if text else None,
                   parser=f"{PARSER_ID}:{p['mode']}", parser_calibrated=PARSER_CALIBRATED, via=via)
@@ -254,7 +248,7 @@ def check_act(act: dict, today: _dt.date, *, get: HttpGet | None = None,
                              notes=notes).validate()
 
     if status != 200:
-        return fail(FETCH_FAILED, f"Cellar text not delivered (HTTP {status}) for {', '.join(tried)}")
+        return fail(FETCH_FAILED, f"Cellar text not delivered (HTTP {status}) for {used}")
     if len(text) < MIN_TEXT_CHARS:
         return fail(PARSE_FAILED, f"Cellar text too short ({len(text)} chars)")
     if not identifies(celex, text):
