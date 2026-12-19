@@ -3,7 +3,7 @@
 > [!WARNING]
 > Это не юридическая консультация. / Nu este consultanță juridică. → [DISCLAIMER.md](DISCLAIMER.md)
 
-**Status: v1.2.0.** Все модули ниже готовы. Известные ограничения (например, часть официальных сайтов закрыта для
+**Status: v1.3.0.** Все модули ниже готовы. Известные ограничения (например, часть официальных сайтов закрыта для
 автоматического чтения) — в [docs/STATUS.md](docs/STATUS.md). / Toate modulele sunt gata; limitele cunoscute — în
 [docs/STATUS.md](docs/STATUS.md).
 
@@ -48,7 +48,10 @@ AI-сервис (например, Claude) по условиям его пост
    официальных сайтов через Firecrawl (по желанию), ваши фирмы, кому продаёте, ниши, какие законы отслеживать,
    языки, нужные модули.
 
-Обновление: `cd ~/legal-engine && git pull && ./install.sh` — ваш профиль не затрагивается.
+Для чистой копии исходной `main` выполните `cd ~/legal-engine && git pull --ff-only && ./install.sh`.
+Профиль сохраняется. [Форк и свои изменения](docs/update.md) · [Шесть сценариев проверки](docs/review.md).
+Версия 1.3 отдельно оценивает документ, подтверждение права и готовность к использованию.
+При существенных пробелах результат остаётся черновиком.
 
 ### Безопасность
 
@@ -76,7 +79,10 @@ date personale, vânzări online către consumatori, mărci, resurse umane (se a
 Asistentul începe cu conectarea citirii site-urilor oficiale prin Firecrawl (opțional; serviciu plătit cu o cotă
 lunară gratuită, le poate citi, fără garanție; comenzile le rulați dvs.: `npm i -g firecrawl-cli`, apoi
 `firecrawl login --browser`).
-Actualizare: `git pull && ./install.sh`.
+Pentru o copie curată a ramurii originale `main` rulați `git pull --ff-only && ./install.sh`.
+[Actualizarea unui fork cu modificări proprii](docs/update.md) · [Șase scenarii de verificare](docs/review.md).
+Versiunea 1.3 evaluează separat documentul, temeiul juridic și posibilitatea utilizării.
+Dacă lipsesc elemente esențiale, documentul rămâne în proiect.
 
 **Securitate:** nu sunt necesare chei API. Firecrawl este opțional: vă autentificați singur, motorul nu vede
 niciodată cheia, iar spre Firecrawl pleacă doar adresele paginilor oficiale și doar unde ați permis (în conversații, în

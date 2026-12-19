@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 — 2026-12-19
+
+Document review, verification of the applicable law and readiness for use are reported separately.
+The [six checks](docs/review.md) cover retention notices, paid recordings, mixed services, substitutions,
+B2B acceptance and evidence for authority requests. Material gaps keep the result in draft.
+
+Monitoring requires HTTP 200 and page checks. Empty EUR-Lex responses can use Cellar over HTTPS when
+direct access is enabled. Missing or mismatched consolidations stay unverified. Future archive dates fail.
+Existing profile formats and consent settings stay unchanged. [Fork updates](docs/update.md).
+
 ## 1.2.0 — 2026-11-05
 
 Official sites that refuse plain requests may be read through Firecrawl, a paid service with a free monthly

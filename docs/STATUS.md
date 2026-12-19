@@ -1,7 +1,12 @@
 # Status
 
-Version: 1.2.0 (2026-11-05; on `main`, tagged, published).
-Updated: 2026-11-05.
+Version: 1.3.0 (source update, 2026-12-19). [Fork instructions](update.md) · [Manual checks](review.md).
+
+The offline checks cover installation and reading paths. They cannot certify a model answer or the law.
+On 2026-12-19 the Moldovan register returned 403, the Moldovan journal opened, the Romanian portal
+dropped the connection and the Romanian journal returned 403. EUR-Lex returned 202. Cellar supplied
+Romanian EU texts, including the GDPR consolidation. These observations do not establish the current
+Romanian ordinance or future availability. Recheck each provision on the task date.
 
 | Step | What | State |
 |---|---|---|
